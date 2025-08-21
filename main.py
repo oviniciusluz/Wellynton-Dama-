@@ -21,12 +21,20 @@ for row in range(8):
         cv2.rectangle(chessboard_image, (x1, y1), (x2, y2), color, -1)
         
         if((row == 0 or row == 2 or row == 6) and col % 2):
-          circle_color = (87, 209, 106)
+          circle_color = (255, 0, 0)
           cv2.circle(chessboard_image, (x1 + square_size // 2, y1 + square_size // 2), square_size // 4, circle_color, -1)
+
+          if(row == 6 and col % 2):
+            circle_color = (0, 0, 255)
+            cv2.circle(chessboard_image, (x1 + square_size // 2, y1 + square_size // 2), square_size // 4, circle_color, -1)
         
         if((row == 1 or row == 5 or row == 7) and col % 2 == 0):
-          circle_color = (87, 209, 106)
-          cv2.circle(chessboard_image, (x1 + square_size // 2, y1 + square_size // 2), square_size // 4, circle_color, -1)    
+          circle_color = (0, 0, 255)
+          cv2.circle(chessboard_image, (x1 + square_size // 2, y1 + square_size // 2), square_size // 4, circle_color, -1)
+
+          if(row == 1 and col % 2 == 0):
+            circle_color = (255, 0, 0)
+            cv2.circle(chessboard_image, (x1 + square_size // 2, y1 + square_size // 2), square_size // 4, circle_color, -1)
           
 cv2.imshow("Chessboard", chessboard_image)
 cv2.waitKey(0)
